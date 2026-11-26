@@ -1,53 +1,38 @@
 /*================ Google Fonts ================*/
-@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Kalam:wght@300;400&display=swap');
 
-
-/*================ Variables CSS ================*/
+/*================ Variables ================*/
+/* Carnet de croquis nocturne : encre bleu nuit, papier chaud,
+   ambre pour la main (notes manuscrites), bleu pour les liens. */
 :root {
-    /*======== Color ========*/
-    --first-color: #B0DEFF;
-    --title-color: #e6a051;
-    --text-color: #B0DEFF;
-    --body-color: #212121;
-    --container-color: #313030;
-    --hover-color: #e6a0511B;
+    --ink: #10151b;
+    --ink-2: #171e26;
+    --line: #2a3542;
+    --paper: #ebe6dc;
+    --muted: #8f9aa6;
+    --blue: #b0deff;
+    --amber: #e6a051;
 
-    /*======== Font and Typo ========*/
-    --body-font: 'Rubik', sans-serif;
-    --h1-font-size: 2.25rem;
-    --h2-font-size: 1.5rem;
-    --h3-font-size: 1.25rem;
-    --normal-font-size: 1rem;
-    --samll-font-size: 0.875rem;
-    --smaller-font-size: 0.813rem;
+    --f-title: 'Young Serif', Georgia, 'Times New Roman', serif;
+    --f-body: 'Karla', 'Segoe UI', system-ui, sans-serif;
+    --f-hand: 'Kalam', 'Segoe Print', 'Comic Sans MS', cursive;
 
-    /*======== Font Weight ========*/
+    --wrap: 1040px;
+    --nav-height: 68px;
+
+    /* Anciens noms, gardés pour les composants existants (galerie, modale) */
+    --first-color: var(--blue);
+    --title-color: var(--amber);
+    --text-color: var(--paper);
+    --body-color: var(--ink);
+    --container-color: var(--ink-2);
+    --body-font: var(--f-body);
     --font-medium: 500;
     --font-semibold: 600;
+    --font-semi-bold: 600;
     --font-bold: 700;
 
-    /*====== Box Shadow ========*/
-    --shadow: 0px 5px 20px 0px rgba(0,0,0,0.1);
-
-    /*====== Border Radius ========*/
-    --border-radius: 20px;
-
-}
-
-/*Responsive Typo*/
-@media screen and (max-width: 1024px){
-    :root{
-        --h1-font-size: 1.75rem;
-        --h2-font-size: 1.25rem;
-        --h3-font-size: 1rem;
-        --normal-font-size: 0.938rem;
-        --samll-font-size: 0.813rem;
-        --smaller-font-size: 0.75rem;
-    }
-
-    .optional{
-        display: none;
-    }
+    color-scheme: dark;
 }
 
 /*================ Base ================*/
@@ -57,153 +42,188 @@
     box-sizing: border-box;
 }
 
-html{
-     scroll-behavior: smooth;
+html {
+    scroll-behavior: smooth;
 }
 
-#root{
+#root {
     width: 100%;
 }
-
-body,
-button,
-input,
-textarea{
-    font-family: var(--body-font);
-    font-size: var(--normal-font-size);
-}
-
-/**
-body{
-    background-color: var(--body-color);
-    line-height: 1.7;
-    
-}**/
 
 body {
-    background-color: var(--body-color);
-    line-height: 1.7;
-    color: var(--text-color);
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-size: 300% 300%;
-    background-image: linear-gradient(45deg, var(--body-color), var(--body-color) 25%, var(--body-color) 51%, rgb(22 54 91) 100%);;
-    -webkit-animation: AnimateBG 8s ease infinite;
-            animation: AnimateBG 8s ease infinite;
-  }
-  
-  @-webkit-keyframes AnimateBG {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
-  }
-  
-  @keyframes AnimateBG {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
-  }
-
-h1,h2,h3{
-    color: var(--title-color);
-    font-weight: var(--font-semibold);
-    line-height: 1.2;
+    background-color: var(--ink);
+    /* grain de papier discret */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    color: var(--paper);
+    font-family: var(--f-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
-ul{
+button,
+input,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+h1, h2, h3 {
+    font-family: var(--f-title);
+    font-weight: 400;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+ul {
     list-style: none;
 }
 
-a{
+a {
+    color: inherit;
     text-decoration: none;
 }
 
-button{
+button {
     cursor: pointer;
     border: none;
-    outline: none;
+    background: none;
+    color: inherit;
 }
 
-img{
+img {
     max-width: 100%;
     height: auto;
     vertical-align: middle;
 }
 
-/*================ Re-usable CSS Classes ================*/
+:focus-visible {
+    outline: 2px dashed var(--amber);
+    outline-offset: 4px;
+}
 
-.container{
-    padding-left: 15px;
-    padding-right: 15px;
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/*================ Classes réutilisables ================*/
+.wrap {
+    max-width: var(--wrap);
     margin: 0 auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+.section {
+    padding-block: clamp(4rem, 10vw, 7rem);
+}
+
+.section__title {
+    font-size: clamp(2rem, 4.4vw, 2.9rem);
+    line-height: 1.05;
+}
+
+.section__head {
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 2.75rem;
+}
+
+.section__head .hand {
+    font-size: 1.15rem;
+}
+
+/* Écriture manuscrite */
+.hand {
+    font-family: var(--f-hand);
+    font-weight: 300;
+    color: var(--amber);
+}
+
+/* Contour tracé « à la main » : cadre filtré (#rough, défini dans App.js) */
+.sketch {
+    position: relative;
+}
+
+.sketch::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--sk, var(--line));
+    border-radius: 4px;
+    filter: url(#rough);
+    pointer-events: none;
+}
+
+/* Cadre d'image avec un léger passe-partout */
+.frame {
+    padding: 8px;
+    max-width: 100%;
+}
+
+.frame__in {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--ink-2);
+    display: grid;
+    place-items: center;
+}
+
+.frame__in img,
+.frame__in video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.frame__in--light {
+    background: #fff6ee;
+}
+
+.frame__in--light img {
+    object-fit: contain;
+}
+
+.frame__placeholder {
+    font-size: 1.1rem;
+    color: var(--muted);
     text-align: center;
-    gap: 1rem;
+    padding: 1rem;
 }
 
-section{
-    padding-top: 5rem;
-    padding-bottom: 4rem;
-    margin-bottom: 2rem;
+/* Boutons dessinés */
+.btn {
+    --sk: var(--paper);
+    display: inline-block;
+    padding: 0.8rem 1.35rem;
+    font-weight: 500;
+    color: var(--paper);
+    transition: transform 0.2s;
 }
 
-/* Animation de révélation au scroll */
-.reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+.btn:hover {
+    transform: rotate(-1.2deg) translateY(-2px);
 }
 
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
+.btn--quiet {
+    --sk: var(--line);
+    color: var(--muted);
 }
 
-.reveal-left {
-    opacity: 0;
-    transform: translateX(-50px);
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-}
-
-.reveal-left.visible {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-.reveal-right {
-    opacity: 0;
-    transform: translateX(50px);
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-}
-
-.reveal-right.visible {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-.reveal-scale {
-    opacity: 0;
-    transform: scale(0.8);
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-}
-
-.reveal-scale.visible {
-    opacity: 1;
-    transform: scale(1);
+.link {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
 }

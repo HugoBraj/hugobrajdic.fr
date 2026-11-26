@@ -1,4 +1,3 @@
-
 import './App.css';
 // use HashRouter so that refreshing or manually entering a nested path
 // does not trigger a server 404. The hash-based URLs are entirely
@@ -7,10 +6,14 @@ import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-d
 import { useEffect } from 'react'
 import Navbar from './components/navbar/Navbar';
 import Hero from './components/hero/Hero';
-import Projects from './components/projects/Projects';
-import Resume from './components/resume/Resume';
+import Works from './components/works/Works';
+import Creations from './components/creations/Creations';
+import Favorites from './components/favorites/Favorites';
+import About from './components/about/About';
 import Contact from './components/contact/Contact';
 import ProjectDetail from './components/projects/ProjectDetail';
+
+const NAVBAR_HEIGHT = 68
 
 // Component to handle scroll to anchor after navigation
 const ScrollToAnchor = () => {
@@ -33,13 +36,9 @@ const ScrollToAnchor = () => {
       setTimeout(() => {
         const element = document.getElementById(anchor)
         if (element) {
-          // Get the navbar height (fixed at 80px)
-          const navbarHeight = 80
           const elementPosition = element.getBoundingClientRect().top + window.scrollY
-          const offsetPosition = elementPosition - navbarHeight
-
           window.scrollTo({
-            top: offsetPosition,
+            top: elementPosition - NAVBAR_HEIGHT,
             behavior: 'smooth'
           })
         }
@@ -53,9 +52,20 @@ const ScrollToAnchor = () => {
   return null
 }
 
+// Filtre partagé par tous les contours « .sketch »
+const SketchFilter = () => (
+  <svg className="svg-defs" aria-hidden="true" focusable="false">
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" />
+      <feDisplacementMap in="SourceGraphic" scale="3.5" />
+    </filter>
+  </svg>
+)
+
 const App = () => {
   return (
     <Router basename="/">
+      <SketchFilter />
       <ScrollToAnchor />
       <Navbar />
       <main className='main'>
@@ -65,8 +75,10 @@ const App = () => {
             element={
               <>
                 <Hero />
-                <Projects />
-                <Resume />
+                <Works />
+                <Creations />
+                <Favorites />
+                <About />
                 <Contact />
               </>
             }
@@ -74,6 +86,9 @@ const App = () => {
           <Route path="/project/:id" element={<ProjectDetail />} />
         </Routes>
       </main>
+      <footer className="footer">
+        <div className="wrap">Hugo Brajdic · {new Date().getFullYear()}</div>
+      </footer>
     </Router>
   )
 }

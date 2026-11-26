@@ -1,5 +1,18 @@
-.main{
-  margin-left: 0;
+.main {
   width: 100%;
-  padding-top: 80px; /* Compenser la navbar fixe */
+  padding-top: var(--nav-height); /* compense la navbar fixe */
+}
+
+/* Filtre SVG des contours « à la main », invisible */
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.footer {
+  padding-block: 2rem;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
