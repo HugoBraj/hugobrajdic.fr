@@ -69,12 +69,26 @@
   }
 }
 
+/* Mobile : les pièces défilent au doigt plutôt que d'être tassées ou masquées */
 @media (max-width: 560px) {
   .creations__pieces {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 62%;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * max(20px, env(safe-area-inset-left, 0px)));
+    padding: 0.5rem max(20px, env(safe-area-inset-left, 0px)) 0.75rem;
+    scroll-padding-inline: max(20px, env(safe-area-inset-left, 0px));
   }
 
-  .creations__piece:nth-child(3) {
+  .creations__pieces::-webkit-scrollbar {
     display: none;
+  }
+
+  .creations__piece {
+    scroll-snap-align: start;
   }
 }

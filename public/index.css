@@ -120,7 +120,13 @@ img {
 }
 
 .section {
-    padding-block: clamp(4rem, 10vw, 7rem);
+    padding-block: clamp(3.25rem, 10vw, 7rem);
+}
+
+@media (max-width: 600px) {
+    .section__head {
+        margin-bottom: 1.75rem;
+    }
 }
 
 .section__title {
@@ -222,6 +228,8 @@ img {
 }
 
 .link {
+    display: inline-block;
+    padding-block: 0.6rem;
     color: var(--blue);
     text-decoration: underline;
     text-underline-offset: 5px;

@@ -31,7 +31,7 @@
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--muted);
-  padding: 0.45rem 0.8rem;
+  padding: 0.65rem 0.9rem;
 }
 
 .contact__copy:hover {
@@ -45,6 +45,8 @@
 }
 
 .contact__socials a {
+  display: inline-block;
+  padding-block: 0.6rem;
   color: var(--muted);
   transition: color 0.2s;
 }

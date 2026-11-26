@@ -30,7 +30,6 @@ li:nth-child(even) .fav__poster {
   transform: rotate(1.2deg);
 }
 
-.fav:hover .fav__poster,
 .fav:focus-visible .fav__poster,
 .fav.is-open .fav__poster {
   transform: rotate(0) scale(1.04);
@@ -74,10 +73,21 @@ li:nth-child(even) .fav__poster {
   transition: opacity 0.25s;
 }
 
-.fav:hover .fav__comment,
 .fav:focus-visible .fav__comment,
 .fav.is-open .fav__comment {
   opacity: 1;
+}
+
+/* Survol seulement sur les appareils qui en ont un : sur mobile le survol
+   « colle » après un toucher, c'est l'état is-open qui prend le relais. */
+@media (hover: hover) {
+  .fav:hover .fav__poster {
+    transform: rotate(0) scale(1.04);
+  }
+
+  .fav:hover .fav__comment {
+    opacity: 1;
+  }
 }
 
 .fav figcaption {
@@ -86,10 +96,39 @@ li:nth-child(even) .fav__poster {
   text-align: center;
 }
 
+/* Tablette et mobile : une rangée d'affiches qu'on fait glisser au doigt */
 @media (max-width: 860px) {
   .favorites__list {
-    grid-template-columns: repeat(3, 1fr);
-    row-gap: 1.75rem;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(140px, 42vw, 200px);
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * max(20px, env(safe-area-inset-left, 0px)));
+    padding: 0.75rem max(20px, env(safe-area-inset-left, 0px)) 1.25rem;
+    scroll-padding-inline: max(20px, env(safe-area-inset-left, 0px));
+  }
+
+  .favorites__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .favorites__list > li {
+    scroll-snap-align: start;
+  }
+
+  .fav__title {
+    font-size: 1.05rem;
+  }
+
+  .fav__comment {
+    font-size: 1.05rem;
+  }
+
+  .fav figcaption {
+    font-size: 0.85rem;
   }
 }
 

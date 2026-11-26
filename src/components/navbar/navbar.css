@@ -57,6 +57,12 @@
 .navbar__link {
   color: var(--muted);
   transition: color 0.2s;
+  /* zone de toucher d'environ 44px de haut sans changer l'aspect */
+  padding-block: 0.7rem;
+}
+
+.navbar .lang-toggle {
+  padding-block: 0.7rem;
 }
 
 .navbar__link:hover {

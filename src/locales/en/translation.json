@@ -50,7 +50,7 @@
 
     "fav_title": "Current favourites",
     "fav_hint": "hover a poster",
-    "fav_hint_touch": "tap a poster",
+    "fav_hint_touch": "swipe, then tap a poster",
     "fav_kind_series": "series",
     "fav_kind_game": "game",
     "fav_kind_coop": "co-op game",

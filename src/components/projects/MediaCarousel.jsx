@@ -12,7 +12,9 @@ const MediaCarousel = ({ images }) => {
 
   const handleScroll = (direction) => {
     if (scrollContainerRef.current) {
-      const scrollAmount = 320 // largeur d'un média + gap
+      // défile d'un média : largeur du premier élément + l'espace entre deux
+      const firstItem = scrollContainerRef.current.firstElementChild
+      const scrollAmount = firstItem ? firstItem.getBoundingClientRect().width + 12 : 320
       const scrollLeft = scrollContainerRef.current.scrollLeft
       const targetScroll = direction === 'left' ? scrollLeft - scrollAmount : scrollLeft + scrollAmount
       scrollContainerRef.current.scrollTo({

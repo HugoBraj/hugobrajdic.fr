@@ -18,7 +18,11 @@
   height: 350px;
   background: rgba(0, 0, 0, 0.1);
   border-radius: 12px;
-  overflow: hidden;
+  /* défilement au doigt / au pavé tactile, barre masquée */
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
   display: flex;
   gap: 1rem;
   padding: 0.75rem;
@@ -173,5 +177,46 @@
     width: 30px;
     height: 30px;
     font-size: 1.3rem;
+  }
+}
+
+.media-carousel__container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile : on glisse au doigt, chaque média prend presque toute la largeur
+   (le suivant dépasse pour montrer qu'il y a une suite), sans flèches. */
+@media screen and (max-width: 600px) {
+  .media-carousel {
+    margin: 0;
+  }
+
+  .media-carousel__arrow {
+    display: none;
+  }
+
+  .media-carousel__container {
+    height: auto;
+    gap: 0.75rem;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    margin-inline: calc(-1 * max(20px, env(safe-area-inset-left, 0px)));
+    padding: 0 max(20px, env(safe-area-inset-left, 0px));
+    scroll-padding-inline: max(20px, env(safe-area-inset-left, 0px));
+  }
+
+  .media-carousel__item {
+    flex: 0 0 86%;
+    height: auto;
+    scroll-snap-align: start;
+  }
+
+  .media-carousel__media,
+  .media-carousel__image,
+  .media-carousel__video {
+    width: 100%;
+    height: auto;
+    max-height: 60vh;
   }
 }
