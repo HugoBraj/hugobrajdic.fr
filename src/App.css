@@ -3,14 +3,6 @@
   padding-top: var(--nav-height); /* compense la navbar fixe */
 }
 
-/* Filtre SVG des contours « à la main », invisible */
-.svg-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
 .footer {
   padding-block: 2rem;
   font-size: 0.85rem;

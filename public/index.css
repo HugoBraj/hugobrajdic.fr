@@ -154,23 +154,11 @@ img {
     color: var(--amber);
 }
 
-/* Contour tracé « à la main » : cadre filtré (#rough, défini dans App.js) */
-.sketch {
-    position: relative;
-}
-
-.sketch::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 1.5px solid var(--sk, var(--line));
-    border-radius: 4px;
-    filter: url(#rough);
-    pointer-events: none;
-}
-
-/* Cadre d'image avec un léger passe-partout */
+/* Cadre d'image avec un léger passe-partout ; le contour est un <SketchBox /> */
 .frame {
+    --sk: color-mix(in srgb, var(--muted) 45%, transparent);
+    position: relative;
+    isolation: isolate;
     padding: 8px;
     max-width: 100%;
 }
@@ -208,23 +196,35 @@ img {
     padding: 1rem;
 }
 
-/* Boutons dessinés */
+/* Boutons dessinés : le contour est un <SketchBox /> placé dans le bouton */
 .btn {
     --sk: var(--paper);
+    position: relative;
+    isolation: isolate; /* le contour SVG passe sous le texte */
     display: inline-block;
     padding: 0.8rem 1.35rem;
     font-weight: 500;
     color: var(--paper);
-    transition: transform 0.2s;
+    transition: transform 0.2s, color 0.2s;
 }
 
 .btn:hover {
-    transform: rotate(-1.2deg) translateY(-2px);
+    transform: translateY(-2px);
+}
+
+/* Bouton principal : un aplat ambre glisse dessous au survol, le texte passe à l'encre */
+.btn--fill:hover,
+.btn--fill:focus-visible {
+    color: var(--ink);
 }
 
 .btn--quiet {
-    --sk: var(--line);
+    --sk: color-mix(in srgb, var(--muted) 70%, transparent);
     color: var(--muted);
+}
+
+.btn--quiet:hover {
+    color: var(--paper);
 }
 
 .link {

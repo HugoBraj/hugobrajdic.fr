@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { projects } from './data'
 import MediaCarousel from './MediaCarousel'
+import SketchBox from '../sketch/SketchBox'
 import './project-detail.css'
 
 const ProjectDetail = () => {
@@ -43,8 +44,9 @@ const ProjectDetail = () => {
         </dl>
 
         {project.href && (
-          <a href={project.href} target="_blank" rel="noopener noreferrer" className="btn sketch project-detail__cta">
+          <a href={project.href} target="_blank" rel="noopener noreferrer" className="btn btn--fill project-detail__cta">
             {t('project_detail_link')}
+            <SketchBox fill />
           </a>
         )}
 

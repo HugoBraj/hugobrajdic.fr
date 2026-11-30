@@ -27,7 +27,9 @@
 }
 
 .contact__copy {
-  --sk: var(--line);
+  --sk: color-mix(in srgb, var(--muted) 70%, transparent);
+  position: relative;
+  isolation: isolate;
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--muted);

@@ -52,20 +52,9 @@ const ScrollToAnchor = () => {
   return null
 }
 
-// Filtre partagé par tous les contours « .sketch »
-const SketchFilter = () => (
-  <svg className="svg-defs" aria-hidden="true" focusable="false">
-    <filter id="rough">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" />
-      <feDisplacementMap in="SourceGraphic" scale="3.5" />
-    </filter>
-  </svg>
-)
-
 const App = () => {
   return (
     <Router basename="/">
-      <SketchFilter />
       <ScrollToAnchor />
       <Navbar />
       <main className='main'>

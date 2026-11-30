@@ -20,13 +20,25 @@
 }
 
 /* Le mot souligné d'un trait de pinceau */
-.hero__word {
-  position: relative;
-  white-space: nowrap;
-  color: var(--amber);
+.hero {
+  overflow-x: clip; /* les étoiles ne doivent jamais élargir la page */
 }
 
-.hero__word svg {
+.hero__word {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  color: var(--amber);
+  cursor: default;
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+/* Petit sursaut du mot au survol */
+.hero__word:hover {
+  transform: translateY(-3px) rotate(-2.5deg);
+}
+
+.hero__underline {
   position: absolute;
   left: -4%;
   bottom: -0.32em;
@@ -35,7 +47,7 @@
   overflow: visible;
 }
 
-.hero__word path {
+.hero__underline path {
   stroke: var(--amber);
   stroke-width: 3;
   fill: none;
@@ -51,9 +63,70 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero__word path {
+/* Étoiles : invisibles au repos, elles se dessinent puis scintillent au survol */
+.hero__star {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.3) rotate(-30deg);
+}
+
+.hero__star path {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.hero__star--dot path {
+  fill: var(--amber);
+}
+
+.hero__word:hover .hero__star {
+  animation:
+    starPop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d) forwards,
+    starTwinkle 1.6s ease-in-out calc(var(--d) + 0.45s) infinite;
+}
+
+.hero__word:hover .hero__star path {
+  animation: starDraw 0.4s ease-out var(--d) forwards;
+}
+
+@keyframes starPop {
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.78) rotate(14deg);
+  }
+}
+
+@keyframes starDraw {
+  to {
     stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__underline path {
+    stroke-dashoffset: 0;
+  }
+
+  .hero__word:hover {
+    transform: none;
   }
 }
 

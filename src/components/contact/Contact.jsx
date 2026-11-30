@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import SketchBox from '../sketch/SketchBox'
 import './contact.css'
 
 const EMAIL = 'contact@hugobrajdic.fr'
@@ -40,8 +41,9 @@ const Contact = () => {
 
         <div className="contact__mail">
           <a href={`mailto:${EMAIL}`} ref={emailRef} className="contact__address">{EMAIL}</a>
-          <button type="button" className="contact__copy sketch" onClick={handleCopy}>
+          <button type="button" className="contact__copy" onClick={handleCopy}>
             {copied ? t('contact_copied') : t('contact_copy')}
+            <SketchBox />
           </button>
         </div>
 
