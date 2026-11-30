@@ -1,7 +1,6 @@
 import './App.css';
-// use HashRouter so that refreshing or manually entering a nested path
-// does not trigger a server 404. The hash-based URLs are entirely
-// handled client-side and never sent to the server.
+// HashRouter : les URL sont gérées côté client (ex. hugobrajdic.fr/#/project/1),
+// donc rafraîchir une page profonde ne provoque jamais de 404 sur l'hébergeur.
 import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Navbar from './components/navbar/Navbar';
@@ -15,63 +14,57 @@ import ProjectDetail from './components/projects/ProjectDetail';
 
 const NAVBAR_HEIGHT = 68
 
-// Component to handle scroll to anchor after navigation
-const ScrollToAnchor = () => {
+/**
+ * Fait défiler jusqu'à la section indiquée par le chemin.
+ * Les sections ont leur propre chemin (#/works, #/contact…) au lieu d'une
+ * ancre dans le hash (#/#works), ce qui évite le double « # » dans l'URL.
+ * Les anciens liens en #/#section restent compris.
+ */
+const ScrollToSection = () => {
   const location = useLocation()
 
   useEffect(() => {
-    // location.hash may contain the router path when using HashRouter
-    // (e.g. "#/project/1" or "#/project/1#section"). We only want the
-    // part after the final '#' if it doesn't look like a path.
-    const rawHash = location.hash.slice(1) // strip leading '#'
+    const legacyAnchor = location.hash.slice(1)
+    const fromPath = location.pathname.split('/')[1]
+    const section = legacyAnchor || (fromPath !== 'project' ? fromPath : '')
 
-    // split on additional '#' characters and take last segment
-    const parts = rawHash.split('#')
-    const anchor = parts[parts.length - 1]
-
-    // if anchor is empty or looks like a path (starts with '/'), treat as
-    // no anchor and just scroll to top
-    if (anchor && !anchor.startsWith('/')) {
-      // wait for DOM to render, then scroll to element
-      setTimeout(() => {
-        const element = document.getElementById(anchor)
-        if (element) {
-          const elementPosition = element.getBoundingClientRect().top + window.scrollY
-          window.scrollTo({
-            top: elementPosition - NAVBAR_HEIGHT,
-            behavior: 'smooth'
-          })
-        }
-      }, 0)
-    } else {
-      // Scroll to top if no valid anchor
+    if (!section) {
       window.scrollTo({ top: 0, behavior: 'smooth' })
+      return undefined
     }
+
+    // attend le rendu de la page avant de mesurer la position de la section
+    const timer = setTimeout(() => {
+      const element = document.getElementById(section)
+      const top = element ? element.getBoundingClientRect().top + window.scrollY - NAVBAR_HEIGHT : 0
+      window.scrollTo({ top, behavior: 'smooth' })
+    }, 0)
+    return () => clearTimeout(timer)
   }, [location])
 
   return null
 }
 
+const Home = () => (
+  <>
+    <Hero />
+    <Works />
+    <Creations />
+    <Favorites />
+    <About />
+    <Contact />
+  </>
+)
+
 const App = () => {
   return (
     <Router basename="/">
-      <ScrollToAnchor />
+      <ScrollToSection />
       <Navbar />
       <main className='main'>
         <Routes>
-          <Route
-            path="/"
-            element={
-              <>
-                <Hero />
-                <Works />
-                <Creations />
-                <Favorites />
-                <About />
-                <Contact />
-              </>
-            }
-          />
+          {/* "/" et "/works", "/creations", "/favorites", "/about", "/contact" */}
+          <Route path="/:section?" element={<Home />} />
           <Route path="/project/:id" element={<ProjectDetail />} />
         </Routes>
       </main>

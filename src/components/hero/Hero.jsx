@@ -52,7 +52,7 @@ const Hero = () => {
         </p>
 
         <div className="hero__foot">
-          <Link to="/#works" className="btn btn--fill">
+          <Link to="/works" className="btn btn--fill">
             {t('hero_cta_works')}
             <SketchBox fill />
           </Link>

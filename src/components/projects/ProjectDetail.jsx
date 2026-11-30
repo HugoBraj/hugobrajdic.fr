@@ -16,7 +16,7 @@ const ProjectDetail = () => {
     return (
       <section className="project-detail section">
         <div className="project-detail__container wrap">
-          <Link to="/#works" className="project-detail__back">{t('project_detail_back')}</Link>
+          <Link to="/works" className="project-detail__back">{t('project_detail_back')}</Link>
           <p className="project-detail__not-found">{t('project_detail_not_found')}</p>
         </div>
       </section>
@@ -26,7 +26,7 @@ const ProjectDetail = () => {
   return (
     <section className="project-detail section">
       <article className="project-detail__container wrap">
-        <Link to="/#works" className="project-detail__back">{t('project_detail_back')}</Link>
+        <Link to="/works" className="project-detail__back">{t('project_detail_back')}</Link>
 
         <header className="project-detail__header">
           <span className="project-detail__meta hand">{project.place} · {project.year}</span>
