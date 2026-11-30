@@ -1,0 +1,31 @@
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 44px; /* zone de toucher confortable */
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.theme-toggle:hover {
+  color: var(--paper);
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+  transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(-18deg) scale(1.08);
+}
+
+.theme-toggle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

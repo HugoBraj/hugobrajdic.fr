@@ -2,6 +2,36 @@ import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import './favorites.css'
 
+/**
+ * Texte découpé en lettres pour qu'il s'écrive au fur et à mesure.
+ * Les mots restent insécables ; le texte complet est lu tel quel par les lecteurs d'écran.
+ */
+const HandwrittenText = ({ text, className = '' }) => {
+  let index = 0
+  return (
+    <span className={`handwritten ${className}`}>
+      <span className="visually-hidden">{text}</span>
+      <span aria-hidden="true">
+        {text.split(' ').map((word, w) => (
+          <React.Fragment key={w}>
+            {w > 0 && ' '}
+            <span className="handwritten__word">
+              {[...word].map((char) => {
+                const i = index++
+                return (
+                  <span key={i} className="handwritten__char" style={{ '--i': i }}>
+                    {char}
+                  </span>
+                )
+              })}
+            </span>
+          </React.Fragment>
+        ))}
+      </span>
+    </span>
+  )
+}
+
 // Coups de cœur du moment. `image` (dans public/favorites/) remplace l'affiche typographique.
 // Un commentaire vide dans les traductions masque simplement la bulle au survol.
 const FAVORITES = [
@@ -46,7 +76,11 @@ const Favorites = () => {
                     ) : (
                       <span className="fav__title">{title}</span>
                     )}
-                    {comment && <span className="fav__comment">{comment}</span>}
+                    {comment && (
+                      <span className="fav__comment">
+                        <HandwrittenText text={comment} className="fav__comment-text" />
+                      </span>
+                    )}
                   </div>
                   <figcaption>
                     {t(fav.kindKey)}{fav.by ? ` · ${fav.by}` : ''}

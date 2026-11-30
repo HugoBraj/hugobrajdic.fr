@@ -18,7 +18,7 @@
   border-radius: 3px;
   overflow: hidden;
   background: var(--bg);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 22px var(--shadow);
   transition: transform 0.3s;
 }
 
@@ -64,11 +64,11 @@ li:nth-child(even) .fav__poster {
   place-items: center;
   padding: 0.8rem;
   text-align: center;
-  background: rgba(16, 21, 27, 0.9);
+  background: var(--overlay);
   font-family: var(--f-hand);
   font-size: clamp(0.95rem, 1.5vw, 1.1rem);
   line-height: 1.25;
-  color: var(--amber);
+  color: var(--overlay-ink);
   opacity: 0;
   transition: opacity 0.25s;
 }
@@ -76,6 +76,54 @@ li:nth-child(even) .fav__poster {
 .fav:focus-visible .fav__comment,
 .fav.is-open .fav__comment {
   opacity: 1;
+}
+
+.fav__comment-text {
+  display: block;
+}
+
+/* Commentaire qui s'écrit à la main, lettre après lettre, à chaque ouverture */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.handwritten__word {
+  white-space: nowrap;
+}
+
+.handwritten__char {
+  display: inline-block;
+  opacity: 0;
+}
+
+.fav:focus-visible .handwritten__char,
+.fav.is-open .handwritten__char {
+  animation: inkIn 0.22s ease-out calc(0.12s + var(--i) * 32ms) forwards;
+}
+
+/* L'encre apparaît : la lettre se pose avec un léger glissé, comme sous la plume */
+@keyframes inkIn {
+  from {
+    opacity: 0;
+    transform: translate(-2px, 1px) scale(0.85);
+    filter: blur(1.2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .handwritten__char {
+    opacity: 1;
+  }
 }
 
 /* Survol seulement sur les appareils qui en ont un : sur mobile le survol
@@ -87,6 +135,10 @@ li:nth-child(even) .fav__poster {
 
   .fav:hover .fav__comment {
     opacity: 1;
+  }
+
+  .fav:hover .handwritten__char {
+    animation: inkIn 0.22s ease-out calc(0.12s + var(--i) * 32ms) forwards;
   }
 }
 

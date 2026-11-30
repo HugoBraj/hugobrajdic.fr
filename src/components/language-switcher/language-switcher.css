@@ -13,3 +13,11 @@
 .lang-toggle:hover {
   color: var(--paper);
 }
+
+/* Petits écrans : on n'affiche que la langue vers laquelle on bascule */
+@media screen and (max-width: 420px) {
+  .lang-toggle .is-active,
+  .lang-toggle__sep {
+    display: none;
+  }
+}

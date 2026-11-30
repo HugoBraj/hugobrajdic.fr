@@ -29,7 +29,7 @@ const LanguageSwitcher = () => {
       aria-label={isFr ? 'Switch to English' : 'Passer en français'}
     >
       <span className={isFr ? 'is-active' : ''}>FR</span>
-      <span aria-hidden="true"> / </span>
+      <span className="lang-toggle__sep" aria-hidden="true"> / </span>
       <span className={!isFr ? 'is-active' : ''}>EN</span>
     </button>
   );

@@ -2,12 +2,21 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
+    <!-- Applique le thème choisi avant le premier affichage (évite un flash).
+         Sans choix enregistré, le CSS suit le thème du navigateur, sombre par défaut. -->
+    <script>
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
     <link rel="icon" href="%PUBLIC_URL%/logo.svg" />
     <!-- Use absolute/public-url paths so the browser doesn't resolve them
          relative to the current route and break when refreshing a nested URL -->
     <link rel="stylesheet" href="%PUBLIC_URL%/index.css"/>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#10151b" />
+    <meta name="theme-color" content="#10151b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3efe7" media="(prefers-color-scheme: light)" />
     <title>Hugo Brajdic · ingénieur logiciel & créatif</title>
     <meta
       name="description"

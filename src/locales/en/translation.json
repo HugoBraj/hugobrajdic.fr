@@ -4,6 +4,8 @@
     "nav_works": "Work",
     "nav_creations": "Creations",
     "nav_contact": "Contact",
+    "theme_to_light": "Switch to light theme",
+    "theme_to_dark": "Switch to dark theme",
 
     "hero_thesis_before": "I write software and imagine ",
     "hero_thesis_word": "worlds",

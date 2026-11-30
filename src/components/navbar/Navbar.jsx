@@ -2,6 +2,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import LanguageSwitcher from '../language-switcher/LanguageSwitcher'
+import ThemeSwitcher from '../theme-switcher/ThemeSwitcher'
 import './navbar.css'
 
 const Navbar = () => {
@@ -21,7 +22,10 @@ const Navbar = () => {
           <Link to="/#works" className="navbar__link">{t('nav_works')}</Link>
           <Link to="/#creations" className="navbar__link">{t('nav_creations')}</Link>
           <Link to="/#contact" className="navbar__link">{t('nav_contact')}</Link>
-          <LanguageSwitcher />
+          <span className="navbar__prefs">
+            <LanguageSwitcher />
+            <ThemeSwitcher />
+          </span>
         </nav>
       </div>
     </header>
