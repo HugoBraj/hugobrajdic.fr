@@ -35,12 +35,12 @@ const HandwrittenText = ({ text, className = '' }) => {
 // Coups de cœur du moment. `image` (dans public/favorites/) remplace l'affiche typographique.
 // Un commentaire vide dans les traductions masque simplement la bulle au survol.
 const FAVORITES = [
-  { id: 'arcane', title: 'Arcane', kindKey: 'fav_kind_series', by: 'Fortiche', bg: '#3b2346', fg: '#f2c6e9', image: null },
-  { id: 'dark', title: 'Dark', kindKey: 'fav_kind_series', bg: '#1d2b24', fg: '#cfe0d4', image: null },
-  { id: 'bg3', title: 'Baldur’s Gate 3', kindKey: 'fav_kind_game', bg: '#3a2413', fg: '#f0d3a6', image: null },
-  { id: 'overcooked', title: 'Overcooked', kindKey: 'fav_kind_coop', bg: '#123247', fg: '#d6ecf7', image: null },
-  { id: 'capes', title: 'De cape et de crocs', kindKey: 'fav_kind_comic', bg: '#40301a', fg: '#f3e1bd', image: null },
-  { id: 'fairytale', titleKey: 'fav_fairytale_title', kindKey: 'fav_kind_novel', by: 'S. King', bg: '#22233a', fg: '#d9d6f2', image: null }
+  { id: 'arcane', title: 'Arcane', kindKey: 'fav_kind_series', by: 'Fortiche', bg: '#3b2346', fg: '#f2c6e9', image: '/favorites/arcane.webp' },
+  { id: 'dark', title: 'Dark', kindKey: 'fav_kind_series', bg: '#1d2b24', fg: '#cfe0d4', image: '/favorites/dark.webp' },
+  { id: 'bg3', title: 'Baldur’s Gate 3', kindKey: 'fav_kind_game', bg: '#3a2413', fg: '#f0d3a6', image: '/favorites/baldurs-gate-3.webp' },
+  { id: 'overcooked', title: 'Overcooked', kindKey: 'fav_kind_coop', bg: '#123247', fg: '#d6ecf7', image: '/favorites/overcooked.webp' },
+  { id: 'capes', title: 'De cape et de crocs', kindKey: 'fav_kind_comic', bg: '#40301a', fg: '#f3e1bd', image: '/favorites/de-cape-et-de-crocs.webp' },
+  { id: 'fairytale', titleKey: 'fav_fairytale_title', kindKey: 'fav_kind_novel', by: 'S. King', bg: '#22233a', fg: '#d9d6f2', image: '/favorites/conte-de-fees.webp' }
 ]
 
 const Favorites = () => {
