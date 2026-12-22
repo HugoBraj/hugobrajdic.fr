@@ -19,7 +19,11 @@ const STAR_PATHS = {
   dot: 'M12 8.5C14.1 8.4 15.6 10 15.5 12C15.4 14 13.9 15.5 12 15.5C10 15.6 8.4 14 8.5 12C8.6 10 10 8.6 12 8.5Z'
 }
 
-const Hero = () => {
+/**
+ * En-tête du site. Avec `wip`, version « site en travaux » : pas de boutons,
+ * juste une note manuscrite qui annonce la refonte.
+ */
+const Hero = ({ wip = false }) => {
   const { t } = useTranslation()
 
   return (
@@ -51,6 +55,16 @@ const Hero = () => {
           {t('hero_thesis_after')}
         </p>
 
+        {wip ? (
+          <div className="hero__foot">
+            <p className="hero__avail hero__wip hand">
+              <svg viewBox="0 0 34 24" aria-hidden="true">
+                <path d="M2 4 C 10 18, 20 20, 31 14 M24 10 L31 14 L26 20" />
+              </svg>
+              {t('hero_wip')}
+            </p>
+          </div>
+        ) : (
         <div className="hero__foot">
           <Link to="/works" className="btn btn--fill">
             {t('hero_cta_works')}
@@ -67,6 +81,7 @@ const Hero = () => {
             {t('hero_avail')}
           </p>
         </div>
+        )}
       </div>
     </section>
   )

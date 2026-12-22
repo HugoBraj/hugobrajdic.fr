@@ -14,6 +14,10 @@ import ProjectDetail from './components/projects/ProjectDetail';
 
 const NAVBAR_HEIGHT = 68
 
+// Mode « site en travaux » : activé par REACT_APP_MAINTENANCE=true au moment du build
+// (voir .env.production). En local, `npm start` affiche toujours le vrai portfolio.
+const MAINTENANCE = process.env.REACT_APP_MAINTENANCE === 'true'
+
 /**
  * Fait défiler jusqu'à la section indiquée par le chemin.
  * Les sections ont leur propre chemin (#/works, #/contact…) au lieu d'une
@@ -60,13 +64,20 @@ const App = () => {
   return (
     <Router basename="/">
       <ScrollToSection />
-      <Navbar />
+      <Navbar minimal={MAINTENANCE} />
       <main className='main'>
-        <Routes>
-          {/* "/" et "/works", "/creations", "/favorites", "/about", "/contact" */}
-          <Route path="/:section?" element={<Home />} />
-          <Route path="/project/:id" element={<ProjectDetail />} />
-        </Routes>
+        {MAINTENANCE ? (
+          // Toutes les adresses mènent à la page « en travaux » : nom, accroche et contact
+          <Routes>
+            <Route path="*" element={<><Hero wip /><Contact /></>} />
+          </Routes>
+        ) : (
+          <Routes>
+            {/* "/" et "/works", "/creations", "/favorites", "/about", "/contact" */}
+            <Route path="/:section?" element={<Home />} />
+            <Route path="/project/:id" element={<ProjectDetail />} />
+          </Routes>
+        )}
       </main>
       <footer className="footer">
         <div className="wrap">Hugo Brajdic · {new Date().getFullYear()}</div>

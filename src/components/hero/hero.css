@@ -159,3 +159,9 @@
   fill: none;
   stroke-linecap: round;
 }
+
+/* Mode « site en travaux » : la note manuscrite prend un peu plus de place */
+.hero__wip {
+  font-size: clamp(1.25rem, 2.6vw, 1.5rem);
+  max-width: 34ch;
+}

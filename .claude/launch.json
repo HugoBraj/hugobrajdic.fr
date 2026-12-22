@@ -7,6 +7,13 @@
       "runtimeArgs": ["start"],
       "env": { "BROWSER": "none" },
       "port": 3000
+    },
+    {
+      "name": "portfolio-wip",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start"],
+      "env": { "BROWSER": "none", "REACT_APP_MAINTENANCE": "true", "PORT": "3002" },
+      "port": 3002
     }
   ]
 }

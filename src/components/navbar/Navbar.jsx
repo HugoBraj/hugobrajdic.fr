@@ -5,7 +5,8 @@ import LanguageSwitcher from '../language-switcher/LanguageSwitcher'
 import ThemeSwitcher from '../theme-switcher/ThemeSwitcher'
 import './navbar.css'
 
-const Navbar = () => {
+// `minimal` : seulement le logo, la langue et le thème (mode « site en travaux »)
+const Navbar = ({ minimal = false }) => {
   const { t } = useTranslation()
 
   return (
@@ -19,9 +20,13 @@ const Navbar = () => {
         </Link>
 
         <nav className="navbar__menu" aria-label={t('nav_label')}>
-          <Link to="/works" className="navbar__link">{t('nav_works')}</Link>
-          <Link to="/creations" className="navbar__link">{t('nav_creations')}</Link>
-          <Link to="/contact" className="navbar__link">{t('nav_contact')}</Link>
+          {!minimal && (
+            <>
+              <Link to="/works" className="navbar__link">{t('nav_works')}</Link>
+              <Link to="/creations" className="navbar__link">{t('nav_creations')}</Link>
+              <Link to="/contact" className="navbar__link">{t('nav_contact')}</Link>
+            </>
+          )}
           <span className="navbar__prefs">
             <LanguageSwitcher />
             <ThemeSwitcher />
